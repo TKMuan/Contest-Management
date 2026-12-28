@@ -1,0 +1,42 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "UUID",
+ "creation": "2026-12-10 09:00:42.618902",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "area_id",
+  "date"
+ ],
+ "fields": [
+  {
+   "fieldname": "area_id",
+   "fieldtype": "Link",
+   "label": "Area",
+   "options": "area"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date"
+  }
+ ],
+ "grid_page_length": 50,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-11 16:35:50.179029",
+ "modified_by": "Administrator",
+ "module": "Member Management",
+ "name": "area_history",
+ "naming_rule": "UUID",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

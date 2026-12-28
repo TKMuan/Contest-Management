@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "UUID",
+ "creation": "2026-12-09 23:39:41.169483",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "member_name",
+  "phone",
+  "area_history",
+  "membership_history",
+  "pfp",
+  "member_area",
+  "member_membership"
+ ],
+ "fields": [
+  {
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "label": "Name"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Phone",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "area_history",
+   "fieldtype": "Table",
+   "label": "Area History",
+   "options": "area_history"
+  },
+  {
+   "fieldname": "membership_history",
+   "fieldtype": "Table",
+   "label": "Membership History",
+   "options": "membership_history"
+  },
+  {
+   "fieldname": "pfp",
+   "fieldtype": "Attach Image",
+   "label": "Pfp"
+  },
+  {
+   "fieldname": "member_area",
+   "fieldtype": "Link",
+   "label": "Area",
+   "options": "area"
+  },
+  {
+   "fieldname": "member_membership",
+   "fieldtype": "Link",
+   "label": "Membership",
+   "options": "membership"
+  }
+ ],
+ "grid_page_length": 50,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-11 16:35:11.783185",
+ "modified_by": "Administrator",
+ "module": "Member Management",
+ "name": "member",
+ "naming_rule": "UUID",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "member_name"
+}

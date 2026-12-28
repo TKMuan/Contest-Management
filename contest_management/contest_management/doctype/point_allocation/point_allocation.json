@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "UUID",
+ "creation": "2026-12-11 18:25:36.283925",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "value",
+  "membership_id",
+  "standing"
+ ],
+ "fields": [
+  {
+   "fieldname": "value",
+   "fieldtype": "Int",
+   "label": "Value"
+  },
+  {
+   "fieldname": "membership_id",
+   "fieldtype": "Link",
+   "label": "Membership ID",
+   "options": "membership"
+  },
+  {
+   "fieldname": "standing",
+   "fieldtype": "Int",
+   "label": "Standing"
+  }
+ ],
+ "grid_page_length": 50,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-11 19:01:39.103362",
+ "modified_by": "Administrator",
+ "module": "Contest Management",
+ "name": "Point Allocation",
+ "naming_rule": "UUID",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

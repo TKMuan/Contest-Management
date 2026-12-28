@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "UUID",
+ "creation": "2026-12-11 16:41:38.403653",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "contest_title",
+  "start_date",
+  "end_date",
+  "duration_type",
+  "participation_type",
+  "point_allocation_type",
+  "result_calc_type",
+  "point_allocation"
+ ],
+ "fields": [
+  {
+   "fieldname": "contest_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
+  },
+  {
+   "fieldname": "duration_type",
+   "fieldtype": "Select",
+   "label": "Duration Type",
+   "options": "Single Event\nMultiple Event"
+  },
+  {
+   "fieldname": "participation_type",
+   "fieldtype": "Select",
+   "label": "Participation Type",
+   "options": "Individual\nArea\nGroup"
+  },
+  {
+   "fieldname": "point_allocation_type",
+   "fieldtype": "Select",
+   "label": "Point Allocation Type",
+   "options": "Membership\nAssignment"
+  },
+  {
+   "fieldname": "result_calc_type",
+   "fieldtype": "Select",
+   "label": "Result Calc Type",
+   "options": "Standing\nTally"
+  },
+  {
+   "fieldname": "point_allocation",
+   "fieldtype": "Table",
+   "label": "Point Allocation",
+   "options": "Point Allocation"
+  }
+ ],
+ "grid_page_length": 50,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-11 19:02:59.268940",
+ "modified_by": "Administrator",
+ "module": "Contest Management",
+ "name": "Contest",
+ "naming_rule": "UUID",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "contest_title"
+}

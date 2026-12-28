@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "UUID",
+ "creation": "2026-12-12 10:18:52.061398",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "event_id",
+  "points_gained",
+  "participation_id",
+  "final_standing"
+ ],
+ "fields": [
+  {
+   "fieldname": "event_id",
+   "fieldtype": "Link",
+   "label": "Event ID",
+   "options": "Contest Event"
+  },
+  {
+   "fieldname": "points_gained",
+   "fieldtype": "Int",
+   "label": "Points Gained"
+  },
+  {
+   "fieldname": "participation_id",
+   "fieldtype": "Link",
+   "label": "Participation ID",
+   "options": "Participation"
+  },
+  {
+   "fieldname": "final_standing",
+   "fieldtype": "Int",
+   "label": "Final Standing"
+  }
+ ],
+ "grid_page_length": 50,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-12 14:22:01.864982",
+ "modified_by": "Administrator",
+ "module": "Result Management",
+ "name": "Event Result",
+ "naming_rule": "UUID",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

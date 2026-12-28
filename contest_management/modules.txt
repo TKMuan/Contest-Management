@@ -1,1 +1,3 @@
 Contest Management
+Member Management
+Result Management
