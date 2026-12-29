@@ -136,14 +136,20 @@ def fetch_member(name):
         'member',
         name
     )
-    area_doc = frappe.get_doc(
-        'area',
-        doc.member_area
-    )
-    membership_doc = frappe.get_doc(
-        'membership',
-        doc.member_membership
-    )
+
+    area_doc = None
+    if doc.member_area:
+        area_doc = frappe.get_doc(
+            'area',
+            doc.member_area
+        )
+
+    membership_doc = None
+    if doc.member_membership:
+        membership_doc = frappe.get_doc(
+            'membership',
+            doc.member_membership
+        )
 
     Area = frappe.qb.DocType('area')
     Membership = frappe.qb.DocType('membership')
@@ -181,11 +187,11 @@ def fetch_member(name):
     return {
         "name": doc.name,
         "member_name": doc.member_name,
-        "phone": doc.phone,
-        "area": doc.member_area,
-        "area_name": area_doc.area_name,
+        "phone": doc.phone if doc.phone else "",
+        "area": doc.member_area ,
+        "area_name": area_doc.area_name if area_doc else "",
         "membership": doc.member_membership,
-        "membership_name": membership_doc.membership_name,
+        "membership_name": membership_doc.membership_name if membership_doc else "",
         "area_history": area_history_list,
         "membership_history": membership_history_list,
     }
@@ -221,9 +227,9 @@ def fetch_member_list(fields: list[str], filters:dict[str, Any], offset:int=0, l
 
     member_list_query = (
         frappe.qb.from_(Member)
-        .inner_join(Area)
+        .left_join(Area)
         .on(Member.member_area == Area.name)
-        .inner_join(Membership)
+        .left_join(Membership)
         .on(Member.member_membership == Membership.name)
         .select(
             *(

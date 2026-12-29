@@ -1,14 +1,16 @@
-import { useAreaOptions } from '#/member/member_hook'
+import ConfirmDialog from '#/components/confirm_dialogue'
+import { useAreaHooks } from '#/member/member_hook'
 import { area_profile } from '#/mock_data/member'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { ChevronLeft, Pencil, Trash } from 'lucide-react'
+import { useState } from 'react'
 
 export const Route = createFileRoute('/_authenticated/area/$areaID/profile')({
   component: RouteComponent,
   loader: async ({context, params}) => {
 
     // const area_details = area_profile.filter((record) => record.name === params.areaID)
-    const area_details = await context.queryClient.query(useAreaOptions(params.areaID))
+    const area_details = await context.queryClient.query(useAreaHooks.useDetailOptions(params.areaID))
     console.log('hook: ', area_details)
     return { area_id: params.areaID, area_details: area_details }
   }
@@ -18,7 +20,25 @@ function RouteComponent() {
 
   const { area_id, area_details } = Route.useLoaderData()
 
+  const mutateDelete = useAreaHooks.useDelete()
+
+  const [confirmDelte, setConfirmDelete] = useState<boolean>(false)
+
   const navigate = useNavigate()
+
+  const handleDelete = () => {
+
+    mutateDelete.mutate(area_id, 
+      {
+        onSuccess: () => {
+          navigate({
+            to: '/area'
+          })
+        }
+      }
+    )
+    setConfirmDelete(false)
+  }
 
   if ( !!!area_details) {
     return <div>Area Not found</div>
@@ -37,7 +57,17 @@ function RouteComponent() {
                 >
               <Pencil className='mr-4 size-6 sm:size-8'/>
             </Link>
-            <Trash className='text-red-500 size-6 sm:size-8' />
+            <Trash 
+              className='text-red-500 size-6 sm:size-8' 
+              onClick={() => setConfirmDelete(true)}
+            />
+            <ConfirmDialog 
+              isOpen={confirmDelte}
+              title='Delete Area Record'
+              message={`Are you sure you want to delete record: ${area_details.area_name}`}
+              onCancel={() => setConfirmDelete(false)}
+              onConfirm={handleDelete}
+            />
           </div>
         </div>
         <div className='flex flex-col text-xl justify-between'>

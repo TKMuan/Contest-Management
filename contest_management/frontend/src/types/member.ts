@@ -11,9 +11,9 @@ export interface MembershipHistory {
 export interface MemberType {
     name: string,
     member_name: string,
-    phoneno?: string,
-    area: string,
-    membership: string,
+    phone?: string,
+    member_area: string,
+    member_membership: string,
     area_name: string,
     membership_name: string
     area_history?: AreaHistory[],
@@ -35,9 +35,18 @@ export interface MemberListParams {
 
 export interface MemberCreate {
     member_name: string,
-    phoneno?: string,
-    area: string,
-    membership: string
+    phone?: string,
+    member_area: string,
+    member_membership: string
+}
+
+export interface MemberUpdate {
+    name: string
+    member_name?: string,
+    phone?: string,
+    member_area?: string,
+    member_membership?: string
+
 }
 
 export interface AreaType {
@@ -66,22 +75,33 @@ export interface AreaCreate {
     end: string
 }
 
+export interface AreaUpdate {
+    name: string,
+    area_name?: string,
+    start?: string,
+    end?: string
+}
+
 export interface MembershipType {
     name: string,
     membership_name: string
 }
 
-export interface MembershipFilters {
+export interface MembershipCreate {
+    membership_name: string
+}
+
+export interface MembershipUpdate {
+    name: string
     membership_name?: string
 }
 
+export interface MembershipFilters {
+    membership_name?: string
+}
 export interface MembershipListParams {
     fields?: string[],
     filters?: MembershipFilters,
     offset?: number,
     limit?: number
-}
-
-export interface MembershipCreate {
-    membership_name: string
 }

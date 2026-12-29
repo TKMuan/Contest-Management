@@ -13,8 +13,8 @@ const api = axios.create({
 api.interceptors.request.use((config) => {
   const csrfToken = sessionStorage.getItem("csrf_token");
 
-  if (csrfToken && !["get", "head", "options"].includes(
-    config.method?.toLowerCase() ?? "get"
+  if (csrfToken && ["put",'post', 'patch', 'delete'].includes(
+    config.method?.toLowerCase() ?? ""
   )) {
     config.headers.set("X-Frappe-CSRF-Token", csrfToken);
   }

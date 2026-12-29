@@ -10,13 +10,15 @@ import {
     X
 } from 'lucide-react'
 
-import { useMembershipsOptions } from '#/member/member_hook'
+import { useMembershipHooks } from '#/member/member_hook'
+import type { MembershipType } from '#/types/member'
+import ConfirmDialog from '#/components/confirm_dialogue'
 
 export const Route = createFileRoute('/_authenticated/membership/')({
   component: RouteComponent,
   loader: async ({context}) => {
 
-    const {data: membership_hook} = await context.queryClient.query(useMembershipsOptions({}))
+    const {data: membership_hook} = await context.queryClient.query(useMembershipHooks.useListOptions({}))
     return {
         memberships: membership_hook
     }
@@ -26,6 +28,12 @@ export const Route = createFileRoute('/_authenticated/membership/')({
 function RouteComponent() {
 
   const { memberships } = Route.useLoaderData()
+
+  const [ openConfirm, setOpenConfirm] = useState<boolean>(false)
+
+  const mutateDelete = useMembershipHooks.useDelete()
+
+  const [selectedMembership, setSelectedMembership] = useState<MembershipType>() 
 
   const navigate = useNavigate()
 
@@ -86,12 +94,30 @@ function RouteComponent() {
               <div className='px-2  font-medium flex justify-center'>
                 <Eye className='size-6 mr-2' onClick={() => navigate({to: '/membership/$membershipID/profile', params:{membershipID: value.name}})}/>
                 <Pencil className='size-6 mr-2' onClick={() => navigate({to: '/membership/$membershipID/edit', params:{membershipID: value.name}})}/>
-                <Trash className='size-6'/>
+                <Trash 
+                  className='size-6'
+                  onClick={() => {
+                    setSelectedMembership(value)
+                    setOpenConfirm(true)
+                  }}
+                  />
               </div>
             </div>
           ))
         }
       </div>
+      <ConfirmDialog
+        title='Delete Membership Record'
+        message={`Are you sure you want to delete record ${selectedMembership?.membership_name}`}
+        isOpen={openConfirm}
+        onCancel={() => setOpenConfirm(false)}
+        onConfirm={() => {
+          mutateDelete.mutate(selectedMembership?.name ?? '', {
+            onSuccess: () => navigate({to: '/membership'})
+          })
+          setOpenConfirm(false)
+        }}
+      />
     </div>
   </div>
 

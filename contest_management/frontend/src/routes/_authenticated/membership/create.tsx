@@ -1,12 +1,40 @@
+import { useMembershipHooks } from '#/member/member_hook'
+import type { MembershipCreate } from '#/types/member'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { Check, ChevronLeft } from 'lucide-react'
+import { useForm, type SubmitHandler } from 'react-hook-form'
 
 export const Route = createFileRoute('/_authenticated/membership/create')({
   component: RouteComponent,
 })
 
 function RouteComponent() {
+
   const navigate = useNavigate()
+
+  const {
+    register,
+    handleSubmit,
+    formState: {
+      errors
+    }
+  } = useForm<MembershipCreate>()
+
+  const createMutate = useMembershipHooks.useCreate()
+
+  const onSubmit: SubmitHandler<MembershipCreate> = (values) => {
+    
+    createMutate.mutate(values, 
+      {
+        onSuccess: (data) => navigate({
+          to: '/membership/$membershipID/profile',
+          params: {
+            membershipID: data.name
+          }
+        })
+      }
+    )
+  }
 
   return (
 
@@ -16,15 +44,33 @@ function RouteComponent() {
         <ChevronLeft className='mt-8 size-8' onClick={() => navigate({to: '/membership'})}/>
         <div className='flex justify-between items-center mt-4 mb-12 '>
           <h1 className='text-3xl  font-semibold text-stone-800/60'>Create Membership</h1>
-          <div className='flex justify-center'>
-            <Check className='mr-2 text-green-400 size-8'/>
-          </div>
         </div>
         <div className='flex flex-col justify-between text-lg sm:text-xl'>
-          <div className='w-full max-w-[480px] font-medium'>
-            <h1 className=''>Membership Name</h1>
-            <input className='border w-full rounded-2xl px-4 py-2 mb-10 text-sm ' type='string'/>
-          </div>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <div className='w-full max-w-[480px] font-medium mb-10 '>
+              <h1 className=''>Membership Name</h1>
+              <input 
+                {...register(
+                    'membership_name', 
+                    {
+                      required: 'Membership Name is required',
+                    }
+                  )
+                } 
+                className='border w-full rounded-2xl px-4 py-1 text-base font-normal' 
+                type='string'
+              />
+              {
+                errors.membership_name && <p className='text-sm text-red-500'>{errors.membership_name.message}</p>
+              }
+            </div>
+            <button 
+              type='submit'
+              className='border rounded-xl px-2 py-1'
+            >
+              Submit
+            </button>
+          </form>
         </div>
       </div>
     </div> 

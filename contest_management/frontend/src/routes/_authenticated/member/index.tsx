@@ -3,7 +3,9 @@ import { Loader, Search } from 'lucide-react'
 import { useState } from 'react'
 import { member_index } from '#/mock_data/member'
 import { Plus, Trash, Pencil, Eye} from 'lucide-react'
-import { useMembersOptions } from '#/member/member_hook'
+import { useMemberHooks } from '#/member/member_hook'
+import ConfirmDialog from '#/components/confirm_dialogue'
+import type { MemberType } from '#/types/member'
 
 interface memberFilterProp {
   name: string,
@@ -17,7 +19,7 @@ export const Route = createFileRoute('/_authenticated/member/')({
   component: RouteComponent,
   loader: async ({context}) => {
 
-    const hookData = await context.queryClient.query(useMembersOptions({}))
+    const hookData = await context.queryClient.query(useMemberHooks.useListOptions({}))
     return {
       members: hookData.data,
       limit: hookData.limit,
@@ -33,6 +35,12 @@ function RouteComponent() {
   const [filters, setFilters] = useState<memberFilterProp>({} as memberFilterProp)
 
   const { members } = Route.useLoaderData();
+
+  const [ openConfirm, setOpenConfirm] = useState<boolean>(false)
+
+  const mutateDelete = useMemberHooks.useDelete()
+
+  const [selectedMemmber, setSelectedMember] = useState<MemberType>() 
 
   const navigate = useNavigate()
 
@@ -99,13 +107,29 @@ function RouteComponent() {
               <div className='min-w-[80px]  px-2 flex font-medium justify-center'>
                 <Eye className='size-6 mr-2' onClick={() => navigate({to: '/member/$memberID/profile', params:{memberID: value.name}})}/>
                 <Pencil className='size-6 hidden sm:flex mr-2' onClick={() => navigate({to: '/member/$memberID/edit', params:{memberID: value.name}})}/>
-                <Trash className='size-6'/>
+                <Trash 
+                  className='size-6'
+                  onClick={() => {
+                    setSelectedMember(value)
+                    setOpenConfirm(true)
+                  }}
+                />
               </div>
             </div>
           ))
         }
       </div>
     </div>
+    <ConfirmDialog 
+      isOpen={openConfirm}
+      title="Delete User"
+      message={`Are you sure you want to delete user: ${selectedMemmber?.member_name}`}
+      onCancel={() => setOpenConfirm(false)}
+      onConfirm={() => {
+        mutateDelete.mutate(selectedMemmber?.name || "", {onSuccess: () => navigate({to: '/member'})})
+        setOpenConfirm(false)
+      }}
+    />
 
     </div>
   </div>

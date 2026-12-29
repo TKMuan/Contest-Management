@@ -1,10 +1,23 @@
 import api from "#/lib/apiClient"
 import type { FrappeResourceResponse, FrappeMethodResponse, PagenatedResponse } from '#/types/api'
-import type { AreaCreate, AreaFilters, AreaListParams, AreaType, MemberCreate, MembershipType, MembershipListParams, MemberType, MemberListParams} from "#/types/member"
+import type { 
+    AreaType, 
+    AreaCreate, 
+    AreaUpdate, 
+    AreaListParams, 
+    MembershipType, 
+    MembershipCreate,
+    MembershipUpdate,
+    MembershipListParams,
+    MemberType, 
+    MemberCreate, 
+    MemberListParams, 
+    MemberUpdate
+} from "#/types/member"
 
 
 export const areaApi = {
-    async create_area_api(data: AreaCreate): Promise<AreaType>{
+    async create(data: AreaCreate): Promise<AreaType>{
         const res = await api.post<FrappeResourceResponse<AreaType>>(
             '/api/resource/area',
             data
@@ -17,7 +30,28 @@ export const areaApi = {
         } as AreaType
         return ret_data 
     },
-    async retrieve_area_api(area_name: string): Promise<AreaType>{
+    async update(data: AreaUpdate): Promise<AreaType>{
+        const {name, ...updatedata} = data
+        const res = await api.put<FrappeResourceResponse<AreaType>>(
+            `/api/resource/area/${encodeURIComponent(name)}`,
+            updatedata
+        )
+        const ret_data = {
+            name: res.data.data.name,
+            area_name: res.data.data.area_name,
+            start: res.data.data.start,
+            end: res.data.data.end
+        } as AreaType
+        return ret_data 
+    },
+    async delete(name: string): Promise<string>{
+        const res = await api.delete<FrappeResourceResponse<string>>(
+            `/api/resource/area/${encodeURIComponent(name)}`,
+        )
+
+        return res.data.data
+    },
+    async retrieve(area_name: string): Promise<AreaType>{
         const res = await api.get<FrappeMethodResponse<AreaType>>(
             '/api/method/contest_management.api.membership_api.retrieve_area_api', {
                 params: {
@@ -27,7 +61,7 @@ export const areaApi = {
         )
         return res.data.message
     },
-    async retrieve_area_list_api(params: AreaListParams): Promise<PagenatedResponse<AreaType[]>>{
+    async retrieve_list(params: AreaListParams): Promise<PagenatedResponse<AreaType[]>>{
         const res = await api.get<FrappeMethodResponse<AreaType[]>>(
             '/api/method/contest_management.api.membership_api.retrieve_area_list_api', {
                 params: {
@@ -50,7 +84,7 @@ export const areaApi = {
 }
 
 export const membershipApi = {
-    async create_membership_api(data: MemberCreate): Promise<MembershipType>{
+    async create(data: MembershipCreate): Promise<MembershipType>{
         const res = await api.post<FrappeResourceResponse<MembershipType>>(
             '/api/resource/membership',
             data
@@ -61,7 +95,23 @@ export const membershipApi = {
         }
         return mem_data
     },
-    async retrieve_membership_api(membership_name: string): Promise<MembershipType>{
+    async update(data: MembershipUpdate): Promise<MembershipType>{
+        const {name, ...update } = data
+        const res = await api.put<FrappeResourceResponse<MembershipType>>(
+            `/api/resource/membership/${encodeURIComponent(name)}`,
+            update
+        )
+        return res.data.data
+    },
+
+    async delete(name: string): Promise<string>{
+        const res = await api.delete<FrappeResourceResponse<string>>(
+            `/api/resource/membership/${encodeURIComponent(name)}`,
+            )
+
+        return res.data.data
+    },
+    async retrieve(membership_name: string): Promise<MembershipType>{
         const res = await api.get<FrappeMethodResponse<MembershipType>>(
             '/api/method/contest_management.api.membership_api.retrieve_membership_api', {
                 params: {
@@ -71,7 +121,7 @@ export const membershipApi = {
         )
         return res.data.message
     },
-    async retrieve_membership_list_api(params: MembershipListParams): Promise<PagenatedResponse<MembershipType[]>>{
+    async retrieve_list(params: MembershipListParams): Promise<PagenatedResponse<MembershipType[]>>{
         const res = await api.get<FrappeMethodResponse<MembershipType[]>>(
             '/api/method/contest_management.api.membership_api.retrieve_membership_list_api', {
                 params: {
@@ -94,7 +144,7 @@ export const membershipApi = {
 }
 
 export const memberApi = {
-    async create_api(data: MemberCreate): Promise<MemberType>{
+    async create(data: MemberCreate): Promise<MemberType>{
         const res = await api.post<FrappeResourceResponse<MemberType>>(
             '/api/resource/member',
             data
@@ -104,7 +154,23 @@ export const memberApi = {
         return res.data.data
     },
 
-    async retrieve_api(member_name: string): Promise<MemberType>{
+    async update(data: MemberUpdate): Promise<MemberType>{
+        const {name, ...update } = data
+        const res = await api.put<FrappeResourceResponse<MemberType>>(
+            `/api/resource/member/${encodeURIComponent(name)}`,
+            update
+        )
+        return res.data.data
+    },
+
+    async delete(name: string): Promise<string>{
+        const res = await api.delete<FrappeResourceResponse<string>>(
+            `/api/resource/member/${encodeURIComponent(name)}`,
+            )
+
+        return res.data.data
+    },
+    async retrieve(member_name: string): Promise<MemberType>{
         const res = await api.get<FrappeMethodResponse<MemberType>>(
             '/api/method/contest_management.api.membership_api.retrieve_member_api', {
                 params: {
@@ -114,7 +180,7 @@ export const memberApi = {
         )
         return res.data.message
     },
-    async retrieve_list_api(params: MemberListParams): Promise<PagenatedResponse<MemberType[]>>{
+    async retrieve_list(params: MemberListParams): Promise<PagenatedResponse<MemberType[]>>{
         const res = await api.get<FrappeMethodResponse<PagenatedResponse<MemberType[]>>>(
             '/api/method/contest_management.api.membership_api.retrieve_member_list_api', {
                 params: {

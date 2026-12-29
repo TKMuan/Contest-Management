@@ -1,20 +1,19 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { area_profile } from '#/mock_data/member'
+// import { area_profile } from '#/mock_data/member'
 import { useState } from 'react'
 import {
     Search, Plus, Trash,
-    Ellipsis,
-    Menu,
     Eye,
     Pencil,
-    X
 } from 'lucide-react'
-import { useAreasOptions } from '#/member/member_hook'
+import { useAreaHooks } from '#/member/member_hook'
+import type { AreaType } from '#/types/member'
+import ConfirmDialog from '#/components/confirm_dialogue'
 export const Route = createFileRoute('/_authenticated/area/')({
   component: RouteComponent,
   loader: async ({context}) => {
 
-    const  hookDetails = await context.queryClient.query(useAreasOptions({}))
+    const  hookDetails = await context.queryClient.query(useAreaHooks.useListOptions({}))
     return {
         areas: hookDetails
     }
@@ -24,7 +23,25 @@ export const Route = createFileRoute('/_authenticated/area/')({
 function RouteComponent() {
 
   const { areas } = Route.useLoaderData()
+
   const navigate = useNavigate()
+
+  const mutateDelete = useAreaHooks.useDelete()
+
+  const [selectedArea, setSelectedArea] = useState<AreaType>()
+
+  const [openConfirm, setOpenConfirm] = useState<boolean>(false)
+
+  const handleDelete = () => {
+    mutateDelete.mutate(selectedArea?.name || "", {
+      onSuccess: () => {
+        setOpenConfirm(false)
+        navigate({
+          to: '/area'
+        })
+      }
+    })
+  } 
 
   return (
   <div className="max-w-[1240px] mx-auto">
@@ -83,41 +100,32 @@ function RouteComponent() {
               <div className='px-2  font-medium flex justify-center'>
                 <Eye className='size-6 mr-2' onClick={() => navigate({to: '/area/$areaID/profile', params:{areaID: value.name}})}/>
                 <Pencil className='size-6 mr-2' onClick={() => navigate({to: '/area/$areaID/edit', params:{areaID: value.name}})}/>
-                <Trash className='size-6'/>
+                <Trash 
+                  className='size-6'
+                  onClick={() => {
+                    setSelectedArea(value)
+                    setOpenConfirm(true)
+                  }}
+                />
               </div>
             </div>
           ))
         }
-
       </div>
+      <ConfirmDialog
+        isOpen={openConfirm}
+        title='Delete Area Record'
+        message={`Are you sure you want to delete record: ${selectedArea?.area_name}`}
+        onCancel={() => {
+          setSelectedArea(undefined)
+          setOpenConfirm(false)
+        }}
+        onConfirm={handleDelete}
+      />
     </div>
 
     </div>
 
   </div>
-  )
-}
-
-const OptionsDropdown = () => {
-
-  const [open, setOpen] = useState(false)
-
-  return (
-    <div className=''>
-      {
-        !open ? 
-        <Ellipsis className='size-6' strokeWidth={1} onClick={() => setOpen(true)}/>
-        :
-        <div >
-          <X onClick={() => setOpen(false)}/>
-          <div className='absolute right-0 top-full mt-2 border bg-stone-400 w-40'>
-            <h1>View</h1>
-            <h1>Edit</h1>
-            <h1>Delete</h1>
-          </div>
-        </div>
-
-      }
-    </div>
   )
 }
